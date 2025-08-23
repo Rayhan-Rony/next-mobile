@@ -1,3 +1,4 @@
+"use server";
 import React from "react";
 import Image from "next/image";
 import dbConnect, { collectionNamesObj } from "@/lib/dbConnect";
@@ -5,7 +6,9 @@ import { ObjectId } from "mongodb";
 
 export default async function ProductDetails({ params }) {
   const p = await params;
-  const res = await fetch(`http://localhost:3000/api/product/${p.id}`);
+  const res = await fetch(
+    `https://next-mobile-h7e7bf2jk-rayhanronys-projects.vercel.app/api/product/${p.id}`
+  );
   const product = await res.json();
   return (
     <div className="p-6 max-w-3xl mx-auto bg-white rounded-xl shadow-lg">

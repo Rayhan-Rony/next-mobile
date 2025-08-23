@@ -45,10 +45,13 @@ export default function AddProducts() {
     e.preventDefault();
     console.log("Final Product Data:", form);
     // 👉 Call your API (POST /api/products) to save in MongoDB
-    const res = await fetch("http://localhost:3000/api/product", {
-      method: "POST",
-      body: JSON.stringify(form),
-    });
+    const res = await fetch(
+      "https://next-mobile-h7e7bf2jk-rayhanronys-projects.vercel.app/api/product",
+      {
+        method: "POST",
+        body: JSON.stringify(form),
+      }
+    );
     const postedRes = await res.json();
     console.log("posted", postedRes);
   };
