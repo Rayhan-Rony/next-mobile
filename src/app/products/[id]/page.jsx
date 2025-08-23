@@ -6,12 +6,21 @@ import { ObjectId } from "mongodb";
 
 export default async function ProductDetails({ params }) {
   const p = await params;
-  const res = await fetch(
-    `https://next-mobile-h7e7bf2jk-rayhanronys-projects.vercel.app/api/product/${p.id}`
-  );
-  const product = await res.json();
+  // console.log(p);
+  // response of p in my console
+  // Server  {id: '68a73a7e6759240774912a7e'}
+  // const res = await fetch(`http://localhost:3000/api/product/${p.id}`);
+  const product = await dbConnect(
+    collectionNamesObj.productsCollection
+  ).findOne({
+    _id: new ObjectId(p.id),
+  });
+  console.log(product);
+  // console.log(res);
+  // const products = await res.json();
+  console.log(product);
   return (
-    <div className="p-6 max-w-3xl mx-auto bg-white rounded-xl shadow-lg">
+    <div className="p-6 max-w-3xl mx-auto bg-white rounded-xl shadow-lg min-h-screen">
       <div className="w-full h-72 relative">
         <Image
           src={product.image}
